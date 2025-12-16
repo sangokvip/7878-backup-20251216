@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ADAM TAROT - 系统架构学习中心</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&amp;family=Noto+Serif+SC:wght@400;600;700;900&amp;family=Cinzel:wght@400;600;700;800&amp;family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#d4af37","primary-light": "#f9f506","background-light": "#f8f8f5",
+                        "background-dark": "#0d0d10",
+                        "mystic-dark": "#0f0f13",
+                        "mystic-purple": "#1a1625",
+                        "indigo-deep": "#1e1b4b",
+                    },
+                    fontFamily: {
+                        "display": ["Noto Sans SC", "Spline Sans", "sans-serif"],
+                        "serif": ["Noto Serif SC", "Cinzel", "serif"],
+                        "english-serif": ["Cinzel", "serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem", 
+                        "lg": "2rem", 
+                        "xl": "3rem", 
+                        "full": "9999px"
+                    },
+                    backgroundImage: {
+                        'mystic-gradient': 'linear-gradient(135deg, #050505 0%, #1a1625 40%, #1e1b4b 70%, #0f0f13 100%)',
+                        'card-shine': 'linear-gradient(45deg, rgba(255,255,255,0) 40%, rgba(212, 175, 55, 0.2) 50%, rgba(255,255,255,0) 60%)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>.hide-scrollbar::-webkit-scrollbar {
+    display: none
+    }
+.hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none
+    }
+.glass-panel {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1)
+    }
+.text-glow {
+    text-shadow: 0 0 20px rgba(212, 175, 55, 0.4)
+    }
+.card-texture {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuARtk4OVUoiHsr06bVU0jUCYr6f0Ipr9mH9-2t8gecJE8K15e8eTod97PJ2_DGvkQqgYTcoGcn8Dl0zBgyVnscCv6hgc0J9mQUqUdu80XR1ZcNT2mU3D6wisQmV3A10crWhz1i8tbKTucPpBiqINE7IZ4LoYrBLCqmXJegjJ0JSt140CxSlgeKObgc7O37Z1o90EepAOBxy7GXChqTjgfBqTgs7Rr8c4UnOEdmm90XNIseC5fwrshYOUycUAtfc7ju9TXM3FlLnZQU)
+    }</style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white selection:bg-primary/30">
+<header class="sticky top-0 z-50 bg-[#0f0f13]/80 backdrop-blur-md border-b border-white/5">
+<div class="flex items-center justify-between px-6 py-3 max-w-[1440px] mx-auto">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 cursor-pointer group">
+<div class="size-9 text-black bg-primary rounded-full flex items-center justify-center shadow-[0_0_15px_rgba(212,175,55,0.4)] group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[20px]">all_inclusive</span>
+</div>
+<h2 class="text-lg font-bold tracking-tight font-english-serif text-white group-hover:text-primary transition-colors">ADAM TAROT</h2>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-sm font-medium text-gray-400 hover:text-primary transition-colors" href="#">首页</a>
+<a class="text-sm font-medium text-gray-400 hover:text-primary transition-colors" href="#">全牌实战</a>
+<a class="text-sm font-bold text-white border-b-2 border-primary pb-0.5" href="#">学习中心</a>
+<a class="text-sm font-medium text-gray-400 hover:text-primary transition-colors" href="#">专属牌灵</a>
+<a class="text-sm font-medium text-gray-400 hover:text-primary transition-colors" href="#">神秘西玄</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden lg:flex items-center bg-white/5 border border-white/10 rounded-full px-3 py-1.5 gap-2 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-gray-500 text-[18px]">search</span>
+<input class="bg-transparent border-none outline-none text-sm w-32 placeholder-gray-500 text-gray-200" placeholder="搜索牌面..."/>
+</div>
+<div class="flex items-center gap-3 border-l border-white/10 pl-4">
+<div class="flex flex-col items-end mr-2 hidden sm:flex">
+<span class="text-xs font-bold text-primary">850 积分</span>
+<span class="text-[10px] text-gray-400">Lv.3 贤者</span>
+</div>
+<button class="size-10 rounded-full bg-gradient-to-br from-primary to-[#b8860b] flex items-center justify-center text-black hover:brightness-110 transition-all shadow-[0_0_15px_rgba(212,175,55,0.3)]">
+<span class="material-symbols-outlined">person</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<main class="flex flex-col min-h-screen w-full bg-mystic-gradient">
+<section class="relative w-full h-[380px] overflow-hidden flex items-center md:items-end pb-12 px-6 md:px-20 lg:px-40 group">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-gradient-to-t from-mystic-dark via-mystic-purple/90 to-transparent z-10"></div>
+<div class="w-full h-full bg-cover bg-center opacity-40 mix-blend-overlay" data-alt="Dark abstract nebulae texture with golden dust" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAfcY0FfpOecGCvE-_6xKXYUP9WR3nOL-DjwAvumkfHXupruDMtxSaKTq7rWTfj27E3bws1IdW8dOnwaHibUra6c8LnKOLVa5mKSydCSB1s_dqmdO773OR-ejR7hOtQACh0kY9HNCM6njH7dajNICucQKpdIOH89aZx1_tdo2J5cwyvKRBz2reAmhuAHxEAmpHrIsjGFaNfqe2xLmHbhse36SdV_Zl8-MVEl08O7fco2TYXyVOeQ-mmxTV2sc7GLOedq_YPoBh9_v0');"></div>
+<div class="absolute inset-0 card-texture opacity-20"></div>
+</div>
+<div class="relative z-20 max-w-[960px] w-full mx-auto flex flex-col gap-3">
+<div class="flex items-center gap-2 text-primary mb-2">
+<span class="material-symbols-outlined text-sm">school</span>
+<span class="text-xs uppercase tracking-widest font-bold font-english-serif">Learning Center</span>
+</div>
+<h1 class="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-white tracking-tight leading-none text-glow">
+                系统架构 <span class="font-english-serif font-light opacity-70 italic text-4xl lg:text-5xl">Structure</span>
+</h1>
+<p class="text-gray-300 max-w-xl text-lg mt-2 font-light leading-relaxed">
+                揭示78张塔罗牌的完整架构图谱。从愚人的旅程到小阿卡纳的四元素能量流变，构建您的神秘学知识体系。
+            </p>
+</div>
+</section>
+<div class="sticky top-[65px] z-40 w-full flex justify-center py-4 bg-mystic-dark/95 backdrop-blur-xl border-b border-white/5 shadow-lg">
+<div class="flex gap-1 p-1 bg-white/5 rounded-full backdrop-blur-md overflow-x-auto max-w-[90vw] hide-scrollbar border border-white/10">
+<a class="px-5 py-2 rounded-full bg-primary text-black text-sm font-bold whitespace-nowrap shadow-[0_0_10px_rgba(212,175,55,0.3)] transition-all hover:brightness-110" href="#overview">
+                系统概览
+            </a>
+<a class="px-5 py-2 rounded-full text-gray-400 hover:text-white hover:bg-white/10 text-sm font-medium whitespace-nowrap transition-all" href="#elements">
+                四大元素
+            </a>
+<a class="px-5 py-2 rounded-full text-gray-400 hover:text-white hover:bg-white/10 text-sm font-medium whitespace-nowrap transition-all" href="#numerology">
+                灵数流变
+            </a>
+<a class="px-5 py-2 rounded-full text-gray-400 hover:text-white hover:bg-white/10 text-sm font-medium whitespace-nowrap transition-all" href="#testing">
+                进阶测试
+            </a>
+</div>
+</div>
+<div class="max-w-[1180px] w-full mx-auto px-6 py-12 flex flex-col gap-28">
+<section class="scroll-mt-36" id="overview">
+<div class="flex flex-col md:flex-row justify-between items-end mb-8 border-b border-white/10 pb-4">
+<div>
+<h2 class="text-3xl font-serif font-bold text-white mb-2 flex items-center gap-3">
+<span class="size-2 bg-primary rounded-full shadow-[0_0_8px_var(--tw-shadow-color)] shadow-primary"></span>
+                        全景结构图谱
+                    </h2>
+<p class="text-gray-400 text-sm">78张塔罗牌的宏观架构与内在联系。</p>
+</div>
+<button class="flex items-center gap-2 text-primary text-sm font-bold hover:text-white transition-colors mt-4 md:mt-0 group">
+<span>查看完整学习路径</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="lg:col-span-2 glass-panel rounded-2xl p-6 min-h-[400px] relative overflow-hidden group bg-gradient-to-br from-white/5 to-transparent">
+<div class="absolute top-4 right-4 flex gap-2 items-center bg-black/40 rounded-full px-3 py-1 border border-white/5">
+<div class="size-2 rounded-full bg-primary animate-pulse"></div>
+<span class="text-[10px] text-primary font-mono tracking-wider">LIVE GRAPH</span>
+</div>
+<div class="w-full h-full flex items-center justify-center">
+<svg class="w-full h-auto opacity-90 group-hover:opacity-100 transition-opacity duration-500 drop-shadow-[0_0_15px_rgba(212,175,55,0.1)]" viewBox="0 0 600 350">
+<defs>
+<linearGradient id="line-gradient" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#d4af37" stop-opacity="0.1"></stop>
+<stop offset="50%" stop-color="#d4af37" stop-opacity="0.5"></stop>
+<stop offset="100%" stop-color="#d4af37" stop-opacity="0.1"></stop>
+</linearGradient>
+<radialGradient id="center-glow">
+<stop offset="0%" stop-color="#d4af37" stop-opacity="0.3"></stop>
+<stop offset="100%" stop-color="#d4af37" stop-opacity="0"></stop>
+</radialGradient>
+</defs>
+<circle cx="300" cy="175" fill="url(#center-glow)" opacity="0.4" r="140"></circle>
+<circle class="animate-[pulse_4s_infinite]" cx="300" cy="175" fill="none" r="45" stroke="#d4af37" stroke-width="1.5"></circle>
+<circle cx="300" cy="175" fill="#d4af37" r="6" stroke="rgba(0,0,0,0.5)" stroke-width="2"></circle>
+<text fill="#d4af37" font-family="Noto Serif SC" font-size="14" font-weight="bold" text-anchor="middle" x="300" y="245">大阿卡纳 (22)</text>
+<line stroke="url(#line-gradient)" stroke-width="1.5" x1="300" x2="300" y1="130" y2="60"></line>
+<circle cx="300" cy="50" fill="#1a1625" r="24" stroke="rgba(255,255,255,0.2)" stroke-width="1"></circle>
+<text fill="white" font-family="Noto Sans SC" font-size="11" text-anchor="middle" x="300" y="54">权杖 (火)</text>
+<line stroke="url(#line-gradient)" stroke-width="1.5" x1="300" x2="300" y1="220" y2="290"></line>
+<circle cx="300" cy="300" fill="#1a1625" r="24" stroke="rgba(255,255,255,0.2)" stroke-width="1"></circle>
+<text fill="white" font-family="Noto Sans SC" font-size="11" text-anchor="middle" x="300" y="304">星币 (土)</text>
+<line stroke="url(#line-gradient)" stroke-width="1.5" x1="255" x2="185" y1="175" y2="175"></line>
+<circle cx="175" cy="175" fill="#1a1625" r="24" stroke="rgba(255,255,255,0.2)" stroke-width="1"></circle>
+<text fill="white" font-family="Noto Sans SC" font-size="11" text-anchor="middle" x="175" y="179">圣杯 (水)</text>
+<line stroke="url(#line-gradient)" stroke-width="1.5" x1="345" x2="415" y1="175" y2="175"></line>
+<circle cx="425" cy="175" fill="#1a1625" r="24" stroke="rgba(255,255,255,0.2)" stroke-width="1"></circle>
+<text fill="white" font-family="Noto Sans SC" font-size="11" text-anchor="middle" x="425" y="179">宝剑 (风)</text>
+<circle class="animate-[spin_20s_linear_infinite]" cx="300" cy="175" fill="none" r="105" stroke="white" stroke-dasharray="4 4" stroke-opacity="0.1"></circle>
+</svg>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<div class="glass-panel p-6 rounded-2xl flex-1 flex flex-col justify-center relative overflow-hidden group hover:border-primary/30 transition-colors">
+<div class="absolute -right-10 -top-10 size-32 bg-primary/10 rounded-full blur-2xl group-hover:bg-primary/20 transition-all"></div>
+<div class="flex items-baseline gap-2">
+<span class="text-primary text-4xl font-english-serif font-bold">22</span>
+<span class="text-white font-bold text-lg font-serif">大阿卡纳</span>
+</div>
+<span class="text-xs text-primary/60 font-english-serif uppercase tracking-widest mb-2">Major Arcana</span>
+<p class="text-gray-400 text-sm mt-1 leading-relaxed text-justify">
+                            灵魂的宏观旅程与原型意象。象征生命中不可避免的重大事件与精神课题（The Big Secret）。
+                        </p>
+<div class="w-full bg-white/10 h-1 mt-6 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[28%] shadow-[0_0_10px_var(--tw-shadow-color)] shadow-primary"></div>
+</div>
+</div>
+<div class="glass-panel p-6 rounded-2xl flex-1 flex flex-col justify-center relative overflow-hidden group hover:border-indigo-400/30 transition-colors">
+<div class="absolute -right-10 -bottom-10 size-32 bg-indigo-500/10 rounded-full blur-2xl group-hover:bg-indigo-500/20 transition-all"></div>
+<div class="flex items-baseline gap-2">
+<span class="text-white text-4xl font-english-serif font-bold">56</span>
+<span class="text-white font-bold text-lg font-serif">小阿卡纳</span>
+</div>
+<span class="text-xs text-gray-500 font-english-serif uppercase tracking-widest mb-2">Minor Arcana</span>
+<p class="text-gray-400 text-sm mt-1 leading-relaxed text-justify">
+                            日常生活的具体显化。由四元素构成的细节体验与能量流变（The Little Secret）。
+                        </p>
+<div class="w-full bg-white/10 h-1 mt-6 rounded-full overflow-hidden">
+<div class="bg-gray-400 h-full w-[72%]"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="scroll-mt-36" id="elements">
+<div class="mb-8 border-l-4 border-primary pl-4">
+<span class="text-primary font-bold tracking-widest text-xs uppercase mb-1 block">Energy Source</span>
+<h2 class="text-3xl font-serif font-bold text-white">四大元素体系</h2>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="group relative h-[420px] rounded-2xl overflow-hidden cursor-pointer transition-transform hover:-translate-y-2 border border-white/5 hover:border-red-500/30">
+<div class="absolute inset-0 bg-gradient-to-b from-[#3a1c1c] via-black/80 to-black opacity-90 transition-opacity group-hover:opacity-100"></div>
+<div class="absolute inset-0 bg-cover bg-center opacity-40 mix-blend-overlay" data-alt="Abstract fire sparks" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAkZGyXnM5LBVd7d4HYrGeR1VFqt34caKk-2ShD-bLkSpdAinxj7qe-gPSXay73zuvK5HRgaWNzcOgKUs8XrMI8J3Av1BoJrUQffaVb8-l4oIHjkHXr4gw0LuyOnl8Hfalm8C-YbVQViCCuectcBhg5ajdQ1AmJkqcaomhmrQy_jOUmOzW9VpbCBmhXTBm_jzWXGHS2LbZ3htGu_jcZEoqOmqYfcbHOL11QsK0Ct8zpINOEU0VRPVo1vEWwHneV53KGCvvayVhlTAM')"></div>
+<div class="absolute inset-0 p-6 flex flex-col justify-between z-10">
+<div class="flex justify-between items-start">
+<div class="size-12 rounded-xl bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20 group-hover:bg-red-500/20 group-hover:border-red-500/50 transition-colors shadow-lg">
+<span class="material-symbols-outlined text-white text-2xl">local_fire_department</span>
+</div>
+<span class="font-english-serif text-white/20 text-4xl font-bold">I</span>
+</div>
+<div>
+<h3 class="text-2xl font-serif text-white font-bold mb-1">火元素</h3>
+<p class="text-red-400 font-medium text-sm mb-4 tracking-wide">权杖 · 意志与行动</p>
+<div class="h-px w-full bg-gradient-to-r from-red-500/50 to-transparent mb-4"></div>
+<p class="text-gray-400 text-xs leading-relaxed opacity-80 group-hover:opacity-100 transition-opacity">
+                                对应行动、创造力与激情。灵魂前进的驱动力，如同最初的灵感火花。
+                            </p>
+</div>
+</div>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-red-600 to-orange-400"></div>
+</div>
+<div class="group relative h-[420px] rounded-2xl overflow-hidden cursor-pointer transition-transform hover:-translate-y-2 border border-white/5 hover:border-blue-500/30">
+<div class="absolute inset-0 bg-gradient-to-b from-[#0f1f3a] via-black/80 to-black opacity-90 transition-opacity group-hover:opacity-100"></div>
+<div class="absolute inset-0 bg-cover bg-center opacity-40 mix-blend-overlay" data-alt="Abstract deep water waves" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBnRTLEZn4LH0W5vaFVUCSPV9AN4GJsgdb2Ch0c-CcvPeMtTnCPmS7vX93b7hEnW_kPSZdcsIMKry2xD-EpxQxtMfUBo8uLX3TBFWrytuzEZt6eVHgRqWHf1EIoKkkXCa4_44pcPl_cBEiGwsJ-GF5npvao-o3L68IO-DdGdvgAd6Zb_0pv2G7vWbgkeygIA3Exm2QxCerBvJNgDNk-8cDhCNI71NviOqXUeDYKEBzvV8be6ZWJN8NRmgi4W2k17jcFBkXnERkFAB8')"></div>
+<div class="absolute inset-0 p-6 flex flex-col justify-between z-10">
+<div class="flex justify-between items-start">
+<div class="size-12 rounded-xl bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20 group-hover:bg-blue-500/20 group-hover:border-blue-500/50 transition-colors shadow-lg">
+<span class="material-symbols-outlined text-white text-2xl">water_drop</span>
+</div>
+<span class="font-english-serif text-white/20 text-4xl font-bold">II</span>
+</div>
+<div>
+<h3 class="text-2xl font-serif text-white font-bold mb-1">水元素</h3>
+<p class="text-blue-300 font-medium text-sm mb-4 tracking-wide">圣杯 · 情感与直觉</p>
+<div class="h-px w-full bg-gradient-to-r from-blue-500/50 to-transparent mb-4"></div>
+<p class="text-gray-400 text-xs leading-relaxed opacity-80 group-hover:opacity-100 transition-opacity">
+                                对应感受、关系与潜意识。如河流般流经内心，滋养灵魂的深处。
+                            </p>
+</div>
+</div>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-blue-600 to-cyan-400"></div>
+</div>
+<div class="group relative h-[420px] rounded-2xl overflow-hidden cursor-pointer transition-transform hover:-translate-y-2 border border-white/5 hover:border-yellow-200/30">
+<div class="absolute inset-0 bg-gradient-to-b from-[#2a2a2a] via-black/80 to-black opacity-90 transition-opacity group-hover:opacity-100"></div>
+<div class="absolute inset-0 bg-cover bg-center opacity-40 mix-blend-overlay" data-alt="Abstract smoke and air currents" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBiwyCeJexUo-JGWIDJB9j-d3ZXBIBKslrqFLq-ZXcpsF6q9eEl5_FEDzb-UHMG0ElJcG6h5-PkuHgUkec5SXzDekibPiAR3UlxtP1ZNkxVXYjaB_w5pGzfC5davlwPjTcAgRSCQj-_Im7FqZYdZ6XMw_7SiyU2LSw8_bzIe2YsyyK_GXiDAnituPeHgzIXfELxZ221ZpbTWKobYSZCJizw6TSkYDc4mNRk4lugmMtUWjPa2x6bud6NkgSrrYvlarcyDJiq8qGHa18')"></div>
+<div class="absolute inset-0 p-6 flex flex-col justify-between z-10">
+<div class="flex justify-between items-start">
+<div class="size-12 rounded-xl bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20 group-hover:bg-yellow-100/20 group-hover:border-white/50 transition-colors shadow-lg">
+<span class="material-symbols-outlined text-white text-2xl">air</span>
+</div>
+<span class="font-english-serif text-white/20 text-4xl font-bold">III</span>
+</div>
+<div>
+<h3 class="text-2xl font-serif text-white font-bold mb-1">风元素</h3>
+<p class="text-yellow-100 font-medium text-sm mb-4 tracking-wide">宝剑 · 思维与真理</p>
+<div class="h-px w-full bg-gradient-to-r from-yellow-100/30 to-transparent mb-4"></div>
+<p class="text-gray-400 text-xs leading-relaxed opacity-80 group-hover:opacity-100 transition-opacity">
+                                对应心智力量、沟通与冲突。像锋利的剑一样斩断幻象，追求真相。
+                            </p>
+</div>
+</div>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-gray-400 to-white"></div>
+</div>
+<div class="group relative h-[420px] rounded-2xl overflow-hidden cursor-pointer transition-transform hover:-translate-y-2 border border-white/5 hover:border-green-500/30">
+<div class="absolute inset-0 bg-gradient-to-b from-[#1a2e1a] via-black/80 to-black opacity-90 transition-opacity group-hover:opacity-100"></div>
+<div class="absolute inset-0 bg-cover bg-center opacity-40 mix-blend-overlay" data-alt="Abstract rock textures" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDw7OXBxD96DJIS7lEKgr64vKNZpyFt6vc5qHrN10V3DnQLeoRxb5W0IRBhXaz0MkAxmgosoVcs_O6jbXVLwQ9pdPzkFnJ6zIksQCTCeiQnGZjezER6X1PPhKnxX_8u35ySjxclHIv7Qj12Ltaqb33yI-MDmApjm4oaK32j5-GPt14BMA09Mo-5MLjqVuubjIGlWlxVxdovXAG9hLHCHEzotqxV05xn5jtCa7fFNXXroQSTGNfqi5mXQDql7v5ygfvQdf4mOAcYo_c')"></div>
+<div class="absolute inset-0 p-6 flex flex-col justify-between z-10">
+<div class="flex justify-between items-start">
+<div class="size-12 rounded-xl bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20 group-hover:bg-green-500/20 group-hover:border-green-500/50 transition-colors shadow-lg">
+<span class="material-symbols-outlined text-white text-2xl">landscape</span>
+</div>
+<span class="font-english-serif text-white/20 text-4xl font-bold">IV</span>
+</div>
+<div>
+<h3 class="text-2xl font-serif text-white font-bold mb-1">土元素</h3>
+<p class="text-green-300 font-medium text-sm mb-4 tracking-wide">星币 · 物质与构建</p>
+<div class="h-px w-full bg-gradient-to-r from-green-500/50 to-transparent mb-4"></div>
+<p class="text-gray-400 text-xs leading-relaxed opacity-80 group-hover:opacity-100 transition-opacity">
+                                对应显化、工作与物理现实。构建世界的基础，提供稳固的支持力量。
+                            </p>
+</div>
+</div>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-600 to-green-400"></div>
+</div>
+</div>
+<div class="mt-8 glass-panel rounded-2xl p-8 bg-gradient-to-r from-mystic-purple/50 to-transparent">
+<div class="flex flex-col md:flex-row gap-8 items-center">
+<div class="flex-1 w-full">
+<h3 class="text-xl font-serif text-white font-bold mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">psychology</span>
+                            宫廷牌性格原型
+                        </h3>
+<p class="text-gray-400 text-sm mb-6">元素能量在不同成熟度与社会角色中的显化。</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div class="flex items-center gap-4 p-3 rounded-lg bg-white/5 border border-white/5 hover:border-primary/30 transition-colors cursor-pointer group">
+<div class="size-8 rounded bg-black/50 flex items-center justify-center text-primary font-serif font-bold group-hover:bg-primary group-hover:text-black transition-colors">P</div>
+<div class="flex flex-col">
+<span class="text-white font-bold text-sm">侍从 (Page)</span>
+<span class="text-gray-400 text-xs">学生 / 讯息 / 学习阶段</span>
+</div>
+</div>
+<div class="flex items-center gap-4 p-3 rounded-lg bg-white/5 border border-white/5 hover:border-primary/30 transition-colors cursor-pointer group">
+<div class="size-8 rounded bg-black/50 flex items-center justify-center text-primary font-serif font-bold group-hover:bg-primary group-hover:text-black transition-colors">Kn</div>
+<div class="flex flex-col">
+<span class="text-white font-bold text-sm">骑士 (Knight)</span>
+<span class="text-gray-400 text-xs">行动 / 追求 / 扩张阶段</span>
+</div>
+</div>
+<div class="flex items-center gap-4 p-3 rounded-lg bg-white/5 border border-white/5 hover:border-primary/30 transition-colors cursor-pointer group">
+<div class="size-8 rounded bg-black/50 flex items-center justify-center text-primary font-serif font-bold group-hover:bg-primary group-hover:text-black transition-colors">Q</div>
+<div class="flex flex-col">
+<span class="text-white font-bold text-sm">王后 (Queen)</span>
+<span class="text-gray-400 text-xs">滋养 / 内在 / 阴性能量</span>
+</div>
+</div>
+<div class="flex items-center gap-4 p-3 rounded-lg bg-white/5 border border-white/5 hover:border-primary/30 transition-colors cursor-pointer group">
+<div class="size-8 rounded bg-black/50 flex items-center justify-center text-primary font-serif font-bold group-hover:bg-primary group-hover:text-black transition-colors">K</div>
+<div class="flex flex-col">
+<span class="text-white font-bold text-sm">国王 (King)</span>
+<span class="text-gray-400 text-xs">权威 / 外在 / 阳性能量</span>
+</div>
+</div>
+</div>
+</div>
+<div class="w-full md:w-1/3 flex justify-center py-4 md:py-0 border-t md:border-t-0 md:border-l border-white/10">
+<div class="relative size-48">
+<svg class="w-full h-full overflow-visible" viewBox="0 0 100 100">
+<polygon fill="none" points="50,10 90,50 50,90 10,50" stroke="#d4af37" stroke-opacity="0.2" stroke-width="1"></polygon>
+<line stroke="#d4af37" stroke-opacity="0.1" stroke-width="0.5" x1="50" x2="50" y1="10" y2="90"></line>
+<line stroke="#d4af37" stroke-opacity="0.1" stroke-width="0.5" x1="10" x2="90" y1="50" y2="50"></line>
+<polygon class="drop-shadow-[0_0_8px_rgba(212,175,55,0.4)]" fill="rgba(212, 175, 55, 0.15)" points="50,25 75,50 50,75 25,50" stroke="#d4af37" stroke-width="2"></polygon>
+<circle cx="50" cy="10" fill="white" r="2"></circle>
+<circle cx="90" cy="50" fill="white" r="2"></circle>
+<circle cx="50" cy="90" fill="white" r="2"></circle>
+<circle cx="10" cy="50" fill="white" r="2"></circle>
+<text fill="white" font-family="Noto Sans SC" font-size="7" text-anchor="middle" x="50" y="5">成熟度</text>
+<text fill="white" font-family="Noto Sans SC" font-size="7" text-anchor="start" x="95" y="52">行动力</text>
+<text fill="white" font-family="Noto Sans SC" font-size="7" text-anchor="middle" x="50" y="98">稳定性</text>
+<text fill="white" font-family="Noto Sans SC" font-size="7" text-anchor="end" x="5" y="52">感性</text>
+</svg>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="scroll-mt-36" id="numerology">
+<div class="mb-8 flex flex-col sm:flex-row justify-between items-end gap-4 border-b border-white/10 pb-4">
+<div>
+<h2 class="text-3xl font-serif font-bold text-white mb-2">灵数流变与愚人旅程</h2>
+<p class="text-gray-400 text-sm">从Ace(1)到Ten(10)的能量演化体系。</p>
+</div>
+<div class="hidden md:flex gap-2">
+<button class="bg-white/5 hover:bg-white/10 hover:text-primary text-white p-2 rounded-full border border-white/10 transition-colors"><span class="material-symbols-outlined">chevron_left</span></button>
+<button class="bg-white/5 hover:bg-white/10 hover:text-primary text-white p-2 rounded-full border border-white/10 transition-colors"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+<div class="relative w-full overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-mystic-dark to-transparent z-10 pointer-events-none"></div>
+<div class="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-mystic-dark to-transparent z-10 pointer-events-none"></div>
+<div class="flex overflow-x-auto gap-4 py-8 px-6 hide-scrollbar snap-x snap-mandatory">
+<div class="min-w-[260px] snap-center glass-panel rounded-xl p-6 relative border-t-4 border-primary hover:bg-white/5 transition-colors group flex flex-col">
+<span class="absolute -top-3 left-6 bg-mystic-dark text-primary px-3 py-0.5 text-xs font-bold border border-primary rounded-full shadow-[0_0_10px_rgba(212,175,55,0.3)]">ACE (1)</span>
+<div class="mt-4 mb-6 h-32 flex items-center justify-center relative">
+<div class="absolute inset-0 bg-primary/5 rounded-full blur-xl group-hover:bg-primary/10 transition-colors"></div>
+<span class="material-symbols-outlined text-7xl text-white/10 group-hover:text-primary group-hover:scale-110 transition-all duration-500 relative z-10">filter_1</span>
+</div>
+<h4 class="text-white font-serif font-bold text-lg">新的开端</h4>
+<p class="text-gray-400 text-xs mt-2 leading-relaxed">纯粹的潜能与意志。元素的种子被种下，是一切可能性的源头。</p>
+<div class="mt-auto pt-4 flex gap-2">
+<div class="h-1 w-full bg-white/10 rounded-full"><div class="h-full w-full bg-primary rounded-full"></div></div>
+</div>
+</div>
+<div class="min-w-[260px] snap-center glass-panel rounded-xl p-6 relative border-t-4 border-white/20 hover:border-white/40 hover:bg-white/5 transition-colors group flex flex-col">
+<span class="absolute -top-3 left-6 bg-mystic-dark text-gray-400 px-3 py-0.5 text-xs font-bold border border-white/10 rounded-full group-hover:border-white/30 group-hover:text-white transition-colors">TWO (2)</span>
+<div class="mt-4 mb-6 h-32 flex items-center justify-center relative">
+<div class="absolute inset-0 bg-white/5 rounded-full blur-xl group-hover:bg-white/10 transition-colors"></div>
+<span class="material-symbols-outlined text-7xl text-white/10 group-hover:text-white group-hover:scale-110 transition-all duration-500 relative z-10">filter_2</span>
+</div>
+<h4 class="text-white font-serif font-bold text-lg">二元与平衡</h4>
+<p class="text-gray-400 text-xs mt-2 leading-relaxed">对立面出现。需要在两个选择或方向之间做出决定，寻找平衡点。</p>
+<div class="mt-auto pt-4 flex gap-2 opacity-30 group-hover:opacity-100 transition-opacity">
+<div class="h-1 w-full bg-white/10 rounded-full"><div class="h-full w-1/2 bg-white rounded-full"></div></div>
+</div>
+</div>
+<div class="min-w-[260px] snap-center glass-panel rounded-xl p-6 relative border-t-4 border-white/20 hover:border-white/40 hover:bg-white/5 transition-colors group flex flex-col">
+<span class="absolute -top-3 left-6 bg-mystic-dark text-gray-400 px-3 py-0.5 text-xs font-bold border border-white/10 rounded-full group-hover:border-white/30 group-hover:text-white transition-colors">THREE (3)</span>
+<div class="mt-4 mb-6 h-32 flex items-center justify-center relative">
+<div class="absolute inset-0 bg-white/5 rounded-full blur-xl group-hover:bg-white/10 transition-colors"></div>
+<span class="material-symbols-outlined text-7xl text-white/10 group-hover:text-white group-hover:scale-110 transition-all duration-500 relative z-10">filter_3</span>
+</div>
+<h4 class="text-white font-serif font-bold text-lg">初步成果</h4>
+<p class="text-gray-400 text-xs mt-2 leading-relaxed">创造与合作。二元对立后的首次综合，展现出早期的成功与繁衍。</p>
+<div class="mt-auto pt-4 flex gap-2 opacity-30 group-hover:opacity-100 transition-opacity">
+<div class="h-1 w-full bg-white/10 rounded-full"><div class="h-full w-1/3 bg-white rounded-full"></div></div>
+</div>
+</div>
+<div class="min-w-[260px] snap-center glass-panel rounded-xl p-6 relative border-t-4 border-white/20 hover:border-white/40 hover:bg-white/5 transition-colors group flex flex-col">
+<span class="absolute -top-3 left-6 bg-mystic-dark text-gray-400 px-3 py-0.5 text-xs font-bold border border-white/10 rounded-full group-hover:border-white/30 group-hover:text-white transition-colors">FOUR (4)</span>
+<div class="mt-4 mb-6 h-32 flex items-center justify-center relative">
+<div class="absolute inset-0 bg-white/5 rounded-full blur-xl group-hover:bg-white/10 transition-colors"></div>
+<span class="material-symbols-outlined text-7xl text-white/10 group-hover:text-white group-hover:scale-110 transition-all duration-500 relative z-10">filter_4</span>
+</div>
+<h4 class="text-white font-serif font-bold text-lg">稳固基础</h4>
+<p class="text-gray-400 text-xs mt-2 leading-relaxed">秩序与休憩。建立了坚实的结构，是巩固成果的停歇时刻。</p>
+<div class="mt-auto pt-4 flex gap-2 opacity-30 group-hover:opacity-100 transition-opacity">
+<div class="h-1 w-full bg-white/10 rounded-full"><div class="h-full w-1/4 bg-white rounded-full"></div></div>
+</div>
+</div>
+<div class="min-w-[260px] snap-center glass-panel rounded-xl p-6 relative border-t-4 border-white/20 hover:border-white/40 hover:bg-white/5 transition-colors group flex flex-col">
+<span class="absolute -top-3 left-6 bg-mystic-dark text-gray-400 px-3 py-0.5 text-xs font-bold border border-white/10 rounded-full group-hover:border-white/30 group-hover:text-white transition-colors">FIVE (5)</span>
+<div class="mt-4 mb-6 h-32 flex items-center justify-center relative">
+<div class="absolute inset-0 bg-white/5 rounded-full blur-xl group-hover:bg-white/10 transition-colors"></div>
+<span class="material-symbols-outlined text-7xl text-white/10 group-hover:text-white group-hover:scale-110 transition-all duration-500 relative z-10">filter_5</span>
+</div>
+<h4 class="text-white font-serif font-bold text-lg">冲突与改变</h4>
+<p class="text-gray-400 text-xs mt-2 leading-relaxed">稳定被打破。面临困难与挑战，这是成长的必经之路。</p>
+<div class="mt-auto pt-4 flex gap-2 opacity-30 group-hover:opacity-100 transition-opacity">
+<div class="h-1 w-full bg-white/10 rounded-full"><div class="h-full w-1/5 bg-white rounded-full"></div></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="scroll-mt-36" id="testing">
+<div class="glass-panel rounded-3xl p-1 bg-gradient-to-br from-primary/20 via-white/5 to-transparent shadow-[0_0_40px_rgba(0,0,0,0.5)]">
+<div class="bg-mystic-dark/90 rounded-[22px] p-8 md:p-12 relative overflow-hidden backdrop-blur-xl">
+<div class="absolute -right-20 -top-20 size-80 bg-primary/10 rounded-full blur-3xl animate-[pulse_6s_infinite]"></div>
+<div class="absolute -left-20 bottom-0 size-60 bg-indigo-500/10 rounded-full blur-3xl"></div>
+<div class="relative z-10 flex flex-col md:flex-row justify-between items-center gap-10">
+<div class="max-w-lg">
+<span class="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary border border-primary/20 text-xs font-bold mb-4 tracking-wider">MEMBER EXCLUSIVE</span>
+<h2 class="text-3xl md:text-4xl font-serif font-bold text-white mb-4">进阶知识测试</h2>
+<p class="text-gray-300 mb-8 leading-relaxed text-justify">
+                                准备好进阶了吗？参与系统架构评估测试，生成您的专属学习路径。登录后可保存学习计划并赚取VIP积分。
+                            </p>
+<div class="flex flex-wrap gap-4">
+<button class="px-8 py-3 rounded-full bg-primary text-black font-bold shadow-[0_0_20px_rgba(212,175,55,0.4)] hover:scale-105 hover:bg-[#e5c14d] transition-transform">
+                                    开始测试
+                                </button>
+<button class="px-8 py-3 rounded-full bg-white/5 text-white font-bold border border-white/10 hover:bg-white/10 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">lock</span>
+                                    登录并保存
+                                </button>
+</div>
+</div>
+<div class="w-full md:w-1/3 min-h-[220px] flex items-center justify-center">
+<div class="relative w-44 h-64 group cursor-pointer perspective-1000">
+<div class="absolute inset-0 bg-white/5 border border-white/10 rounded-xl transform rotate-6 translate-x-4 transition-transform group-hover:rotate-12 group-hover:translate-x-6"></div>
+<div class="absolute inset-0 bg-white/10 border border-white/10 rounded-xl transform -rotate-3 translate-x-2 transition-transform group-hover:-rotate-6 group-hover:translate-x-3"></div>
+<div class="absolute inset-0 bg-gradient-to-br from-mystic-purple to-black border border-primary/40 rounded-xl shadow-2xl flex flex-col items-center justify-center p-4 card-texture z-10 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-primary text-6xl mb-4 drop-shadow-[0_0_10px_rgba(212,175,55,0.5)]">school</span>
+<p class="text-white font-serif font-bold text-center text-lg">Mastery<br/><span class="text-sm font-sans font-normal text-gray-400">Certification</span></p>
+</div>
+<div class="absolute -top-3 -right-3 size-10 bg-primary rounded-full flex items-center justify-center text-black font-bold shadow-lg z-20 animate-bounce">?</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<footer class="bg-[#0f0f13] border-t border-white/5 py-12 mt-20">
+<div class="max-w-[1180px] mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-2 text-white">
+<span class="material-symbols-outlined text-primary">all_inclusive</span>
+<span class="font-english-serif font-bold tracking-widest text-sm">ADAM TAROT</span>
+</div>
+<div class="text-gray-600 text-xs">
+                © 2024 ADAM TAROT. All Mystic Rights Reserved.
+            </div>
+</div>
+</footer>
+</main>
+
+</body></html>

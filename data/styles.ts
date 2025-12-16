@@ -1,0 +1,25 @@
+
+export const ART_STYLES = [
+  { id: '3d_blind_box', name: '🧸 3D 盲盒公仔', prompt: 'Cute 3D figurine, blind box style, resin texture, studio lighting, chibi character, clay material, soft smooth edges, pixar style, octave render, high quality' },
+  { id: 'hyper_realistic', name: '📸 超写实摄影', prompt: 'Hyper-realistic, 8k resolution, shot on 35mm lens, raw photo, highly detailed, realistic texture, professional studio lighting, depth of field, sharp focus' },
+  { id: 'mystic_watercolor', name: '🔮 水彩迷幻', prompt: 'Ethereal, dreamy watercolor painting, soft blending, magical aura, pastel and gold colors, fluid strokes, wet-on-wet technique, masterpiece' },
+  { id: 'vintage_retro', name: '📼 复古胶片', prompt: 'Vintage style, retro aesthetics, 90s disposable camera vibe, 70s polaroid style, film grain, light leaks, nostalgic atmosphere, muted colors, lo-fi' },
+  { id: 'knolling', name: '🧩 拆解爆炸图', prompt: 'Knolling photography, flat lay, product disassembly display, organized arrangement of parts, neat and clean, minimalist background, overhead view, high detail' },
+  { id: 'isometric_world', name: '🏘️ 微缩世界', prompt: 'Isometric view, miniature world, tilt-shift effect, sim city style, cute architecture, diorama, 3d render, detailed, toy-like' },
+  { id: 'cyberpunk', name: '🤖 赛博霓虹', prompt: 'Futuristic, neon lights, high contrast, sci-fi elements, glowing circuits, night city background, chrome details, ray tracing, cinematic lighting' },
+  { id: 'gothic_dark', name: '🦇 哥特暗黑', prompt: 'Dark fantasy, intricate details, stained glass vibe, mysterious, heavy shadows, red and black tones, grim atmosphere, detailed line work' },
+  { id: 'anime_celestial', name: '🌌 日系星空', prompt: 'Makoto Shinkai style, vibrant blue sky, shooting stars, cinematic lighting, high quality anime art, lens flare, emotional atmosphere, detailed clouds' },
+  { id: 'art_nouveau', name: '⚜️ 慕夏复古', prompt: 'Alphonse Mucha style, intricate floral borders, elegant lines, vintage poster, gold leaf details, organic curves, muted pastel tones, decorative' },
+  { id: 'ukiyo_e', name: '🌊 浮世绘', prompt: 'Japanese Ukiyo-e woodblock print style, flat perspective, Hokusai influence, bold outlines, traditional washi paper texture, waves and clouds pattern' },
+  { id: 'pixel_art', name: '👾 像素艺术', prompt: '16-bit Pixel Art, retro game sprite style, limited color palette, dithering, nostalgic atmosphere, highly detailed, snes era graphics' },
+  { id: 'surreal_oil', name: '🫠 超现实油画', prompt: 'Salvador Dali style surrealism, melting clocks, dreamscape, oil painting texture, bizarre and dreamlike, high fidelity, subconscious imagery' },
+  { id: 'stained_glass', name: '⛪ 彩绘玻璃', prompt: 'Cathedral stained glass window, vibrant translucent colors, black lead lines, divine light shining through, geometric patterns, religious art style' },
+  { id: 'ink_wash', name: '🖌️ 水墨丹青', prompt: 'Traditional Chinese ink wash painting, sumi-e style, black ink on rice paper, minimal strokes, negative space, zen atmosphere, nature inspired' },
+  { id: 'vaporwave', name: '💿 蒸汽波', prompt: 'Vaporwave aesthetic, 80s retro, pink and cyan gradient, greek statues, glitch art, grid background, lo-fi VHS effect, nostalgic' },
+  { id: 'paper_cut', name: '✂️ 剪纸艺术', prompt: 'Layered paper cut art, 3D depth, shadow box effect, intricate paper details, soft studio lighting, craft aesthetic, minimalism' },
+  { id: 'steampunk', name: '⚙️ 蒸汽朋克', prompt: 'Steampunk aesthetic, brass gears, copper pipes, victorian fashion, mechanical details, steam, clockwork, industrial fantasy, sepia tones' },
+  { id: 'cosmic_horror', name: '🐙 克苏鲁', prompt: 'Lovecraftian cosmic horror, eldritch entities, tentacles, madness, unknown colors, swirling void, terrifying yet majestic, dark oil painting' },
+  { id: 'renaissance', name: '🖼️ 文艺复兴', prompt: 'High Renaissance painting, Leonardo da Vinci style, sfumato technique, realistic anatomy, dramatic composition, soft divine light, oil on canvas' },
+  { id: 'stick_figure', name: '✏️ 简笔画', prompt: 'Minimalist stick figure masterpiece, simple black ink lines on white paper, expressive stickman, funny and abstract, rough hand-drawn sketch, concept art, comic strip style' },
+  { id: 'doodle_art', name: '🖍️ 涂鸦 Doodle', prompt: 'Doodle art masterpiece, full page coverage, dense and chaotic patterns, cute whimsical monsters and objects, bold black outlines, bright flat colors, marker pen texture, energetic composition, street art style' }
+];

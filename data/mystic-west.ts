@@ -1,0 +1,108 @@
+// --- MYSTIC WEST DATA ---
+export const LENORMAND_CARDS = [
+  { id: 1, name: "Rider", nameCn: "骑士", keyword: "消息、到来、速度" },
+  { id: 2, name: "Clover", nameCn: "三叶草", keyword: "幸运、小确幸、机会" },
+  { id: 3, name: "Ship", nameCn: "船", keyword: "旅行、距离、海外" },
+  { id: 4, name: "House", nameCn: "房子", keyword: "家庭、安全、隐私" },
+  { id: 5, name: "Tree", nameCn: "树", keyword: "健康、成长、根基" },
+  { id: 6, name: "Clouds", nameCn: "云", keyword: "困惑、疑虑、阴霾" },
+  { id: 7, name: "Snake", nameCn: "蛇", keyword: "背叛、欲望、复杂的女人" },
+  { id: 8, name: "Coffin", nameCn: "棺材", keyword: "结束、疾病、停滞" },
+  { id: 9, name: "Bouquet", nameCn: "花束", keyword: "礼物、赞赏、快乐" },
+  { id: 10, name: "Scythe", nameCn: "镰刀", keyword: "突然切断、危险、收割" },
+  { id: 11, name: "Whip", nameCn: "鞭子", keyword: "冲突、重复、争论" },
+  { id: 12, name: "Birds", nameCn: "鸟", keyword: "八卦、焦虑、谈话" },
+  { id: 13, name: "Child", nameCn: "小孩", keyword: "新开始、纯真、孩子" },
+  { id: 14, name: "Fox", nameCn: "狐狸", keyword: "工作、狡猾、策略" },
+  { id: 15, name: "Bear", nameCn: "熊", keyword: "权力、保护、母亲人物" },
+  { id: 16, name: "Stars", nameCn: "星星", keyword: "希望、指引、灵性" },
+  { id: 17, name: "Stork", nameCn: "在", keyword: "改变、搬迁、提升" },
+  { id: 18, name: "Dog", nameCn: "狗", keyword: "友谊、忠诚、伙伴" },
+  { id: 19, name: "Tower", nameCn: "塔", keyword: "权威、孤独、机构" },
+  { id: 20, name: "Garden", nameCn: "花园", keyword: "社交、公众、网络" },
+  { id: 21, name: "Mountain", nameCn: "山", keyword: "障碍、延误、挑战" },
+  { id: 22, name: "Crossroads", nameCn: "路口", keyword: "选择、决定、多条路" },
+  { id: 23, name: "Mice", nameCn: "老鼠", keyword: "损失、压力、逐渐减少" },
+  { id: 24, name: "Heart", nameCn: "心", keyword: "爱、热情、浪漫" },
+  { id: 25, name: "Ring", nameCn: "戒指", keyword: "承诺、合同、婚姻" },
+  { id: 26, name: "Book", nameCn: "书", keyword: "秘密、知识、学习" },
+  { id: 27, name: "Letter", nameCn: "信", keyword: "书面交流、文件、新闻" },
+  { id: 28, name: "Gentleman", nameCn: "男人", keyword: "男性当事人" },
+  { id: 29, name: "Lady", nameCn: "女人", keyword: "女性当事人" },
+  { id: 30, name: "Lily", nameCn: "百合", keyword: "智慧、和平、成熟" },
+  { id: 31, name: "Sun", nameCn: "太阳", keyword: "成功、活力、大吉" },
+  { id: 32, name: "Moon", nameCn: "月亮", keyword: "直觉、名声、情感" },
+  { id: 33, name: "Key", nameCn: "钥匙", keyword: "解决方案、命运、重要" },
+  { id: 34, name: "Fish", nameCn: "鱼", keyword: "金钱、流动、丰富" },
+  { id: 35, name: "Anchor", nameCn: "锚", keyword: "稳定、长期、希望" },
+  { id: 36, name: "Cross", nameCn: "十字架", keyword: "负担、信仰、考验" }
+];
+
+export const RUNES_DATA = [
+  { name: "Fehu", nameCn: "飞户", meaning: "财富、家畜、流动资产", symbol: "ᚠ" },
+  { name: "Uruz", nameCn: "乌鲁兹", meaning: "力量、野牛、生命力", symbol: "ᚢ" },
+  { name: "Thurisaz", nameCn: "苏里萨兹", meaning: "雷神、巨人、防御与破坏", symbol: "ᚦ" },
+  { name: "Ansuz", nameCn: "安苏兹", meaning: "奥丁、沟通、灵感", symbol: "ᚨ" },
+  { name: "Raidho", nameCn: "赖多", meaning: "旅程、骑行、节奏", symbol: "ᚱ" },
+  { name: "Kenaz", nameCn: "凯纳兹", meaning: "火炬、知识、启蒙", symbol: "ᚲ" },
+  { name: "Gebo", nameCn: "盖伯", meaning: "礼物、伙伴关系、交换", symbol: "ᚷ" },
+  { name: "Wunjo", nameCn: "温乔", meaning: "喜悦、和谐、胜利", symbol: "ᚹ" },
+  { name: "Hagalaz", nameCn: "哈格拉兹", meaning: "冰雹、破坏、自然力", symbol: "ᚺ" },
+  { name: "Nauthiz", nameCn: "纳奥帝兹", meaning: "需求、束缚、因果", symbol: "ᚾ" },
+  { name: "Isa", nameCn: "伊萨", meaning: "冰、静止、暂停", symbol: "ᛁ" },
+  { name: "Jera", nameCn: "耶拉", meaning: "丰收、循环、因果回报", symbol: "ᛃ" },
+  { name: "Eihwaz", nameCn: "爱瓦兹", meaning: "紫杉树、耐力、生死", symbol: "ᛇ" },
+  { name: "Perthro", nameCn: "佩伊索", meaning: "秘密、机会、命运", symbol: "ᛈ" },
+  { name: "Algiz", nameCn: "奥吉兹", meaning: "麋鹿、保护、连接", symbol: "ᛉ" },
+  { name: "Sowilo", nameCn: "索威罗", meaning: "太阳、成功、完整", symbol: "ᛊ" },
+  { name: "Tiwaz", nameCn: "帝瓦兹", meaning: "战神、正义、牺牲", symbol: "ᛏ" },
+  { name: "Berkana", nameCn: "伯卡纳", meaning: "桦树、诞生、成长", symbol: "ᛒ" },
+  { name: "Ehwaz", nameCn: "爱瓦兹", meaning: "马、合作、移动", symbol: "ᛖ" },
+  { name: "Mannaz", nameCn: "曼纳兹", meaning: "人类、自我、社会", symbol: "ᛗ" },
+  { name: "Laguz", nameCn: "拉古兹", meaning: "水、直觉、潜意识", symbol: "ᛚ" },
+  { name: "Ingwaz", nameCn: "英瓦兹", meaning: "丰饶、潜力、内部成长", symbol: "ᛜ" },
+  { name: "Othala", nameCn: "奥特拉", meaning: "祖产、遗产、家园", symbol: "ᛟ" },
+  { name: "Dagaz", nameCn: "达加兹", meaning: "黎明、突破、觉醒", symbol: "ᛞ" }
+];
+
+export const ASTROLOGY_DATA = {
+  planets: [
+    { name: "Sun", symbol: "☉", keyword: "Ego, Vitality, Self" },
+    { name: "Moon", symbol: "☽", keyword: "Emotion, Instinct, Habit" },
+    { name: "Mercury", symbol: "☿", keyword: "Communication, Intellect" },
+    { name: "Venus", symbol: "♀", keyword: "Love, Beauty, Money" },
+    { name: "Mars", symbol: "♂", keyword: "Action, Desire, Aggression" },
+    { name: "Jupiter", symbol: "♃", keyword: "Expansion, Luck, Philosophy" },
+    { name: "Saturn", symbol: "♄", keyword: "Restriction, Structure, Time" },
+    { name: "Uranus", symbol: "♅", keyword: "Change, Rebellion, Innovation" },
+    { name: "Neptune", symbol: "♆", keyword: "Dreams, Illusion, Spirit" },
+    { name: "Pluto", symbol: "♇", keyword: "Transformation, Power, Death" }
+  ],
+  signs: [
+    { name: "Aries", symbol: "♈", element: "Fire", quality: "Cardinal" },
+    { name: "Taurus", symbol: "♉", element: "Earth", quality: "Fixed" },
+    { name: "Gemini", symbol: "♊", element: "Air", quality: "Mutable" },
+    { name: "Cancer", symbol: "♋", element: "Water", quality: "Cardinal" },
+    { name: "Leo", symbol: "♌", element: "Fire", quality: "Fixed" },
+    { name: "Virgo", symbol: "♍", element: "Earth", quality: "Mutable" },
+    { name: "Libra", symbol: "♎", element: "Air", quality: "Cardinal" },
+    { name: "Scorpio", symbol: "♏", element: "Water", quality: "Fixed" },
+    { name: "Sagittarius", symbol: "♐", element: "Fire", quality: "Mutable" },
+    { name: "Capricorn", symbol: "♑", element: "Earth", quality: "Cardinal" },
+    { name: "Aquarius", symbol: "♒", element: "Air", quality: "Fixed" },
+    { name: "Pisces", symbol: "♓", element: "Water", quality: "Mutable" }
+  ]
+};
+
+export const KABBALAH_SEPHIROT = [
+  { id: 1, name: "Keter", nameCn: "王冠", mean: "Crown", desc: "神圣的意志，纯粹的潜能，无中生有。" },
+  { id: 2, name: "Chokmah", nameCn: "智慧", mean: "Wisdom", desc: "创造的种子，阳性力量，灵感的闪现。" },
+  { id: 3, name: "Binah", nameCn: "理解", mean: "Understanding", desc: "形式，限制，阴性力量，伟大的母亲。" },
+  { id: 4, name: "Chesed", nameCn: "慈悲", mean: "Mercy", desc: "仁爱，扩张，宽恕，无条件的给予。" },
+  { id: 5, name: "Geburah", nameCn: "严厉", mean: "Severity", desc: "审判，纪律，限制，力量的修正。" },
+  { id: 6, name: "Tiphareth", nameCn: "美丽", mean: "Beauty", desc: "和谐，平衡，核心，牺牲与救赎。" },
+  { id: 7, name: "Netzach", nameCn: "胜利", mean: "Victory", desc: "耐力，情感，本能，自然的力量。" },
+  { id: 8, name: "Hod", nameCn: "荣耀", mean: "Glory", desc: "光辉，理智，沟通，魔法与仪式。" },
+  { id: 9, name: "Yesod", nameCn: "基础", mean: "Foundation", desc: "连接，梦境，性能力量，潜意识的月亮。" },
+  { id: 10, name: "Malkuth", nameCn: "王国", mean: "Kingdom", desc: "物质现实，显化，大地的身体。" }
+];

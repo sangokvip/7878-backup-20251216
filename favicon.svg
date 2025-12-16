@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fcd34d" />
+      <stop offset="100%" stop-color="#b45309" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Background: Deep Purple Rounded Square -->
+  <rect width="100" height="100" rx="22" fill="#2e1065" />
+  
+  <!-- Decorative Border -->
+  <rect x="5" y="5" width="90" height="90" rx="18" stroke="url(#goldGradient)" stroke-width="2" fill="none" opacity="0.3" />
+
+  <!-- The Wheel Symbol -->
+  <g transform="translate(50, 50)" filter="url(#glow)">
+    <!-- Outer Ring -->
+    <circle r="32" stroke="url(#goldGradient)" stroke-width="6" fill="none" />
+    
+    <!-- Spokes -->
+       <path d="M0 -32 V32 M-32 0 H32 M-22.6 -22.6 L22.6 22.6 M-22.6 22.6 L22.6 -22.6" stroke="url(#goldGradient)" stroke-width="6" stroke-linecap="round" />
+    
+    <!-- Center Hub -->
+    <circle r="8" fill="#fffbeb" />
+  </g>
+</svg>
