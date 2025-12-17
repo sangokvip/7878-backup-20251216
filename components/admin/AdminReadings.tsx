@@ -42,7 +42,9 @@ const AdminReadings: React.FC = () => {
                 setReadings(data.readings || []);
                 setTotalPages(Math.max(1, Math.ceil((data.totalCount || 0) / 20)));
             }
-        } catch(e) { console.error(e); } finally { setLoading(false); }
+        } catch(e) {
+            if (import.meta.env.DEV) console.error(e);
+        } finally { setLoading(false); }
     };
 
     useEffect(() => {
@@ -115,7 +117,7 @@ const AdminReadings: React.FC = () => {
                     setReadings(prev => prev.map(r => r.id === reading.id ? { ...r, interpretation: data.interpretation, full_loaded: true } : r));
                 }
             } catch (e) {
-                console.error("Failed to load details", e);
+                if (import.meta.env.DEV) console.error("Failed to load details", e);
             } finally {
                 setLoadingDetailId(null);
             }

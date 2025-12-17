@@ -2,9 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../contexts/AuthContext';
+import { useToast } from '../ui/ToastContext';
 
 const AdminUsers: React.FC = () => {
     const { profile } = useAuth();
+    const { showToast } = useToast();
     const [users, setUsers] = useState<any[]>([]);
     const [loading, setLoading] = useState(false);
     const [vipCount, setVipCount] = useState(0);
@@ -90,7 +92,7 @@ const AdminUsers: React.FC = () => {
                 setFreeCount(typeof data.freeCount === 'number' ? data.freeCount : 0);
             }
         } catch (e) {
-            console.error(e);
+            if (import.meta.env.DEV) console.error(e);
         } finally {
             setLoading(false);
         }
@@ -118,7 +120,7 @@ const AdminUsers: React.FC = () => {
 
     const handleUserAction = async (action: string, userId: string, payload: any = {}) => {
         if (userId === profile?.id && (action === 'delete' || action === 'ban')) {
-            alert("无法对自己执行此操作。");
+            showToast("无法对自己执行此操作。", "warning");
             return;
         }
   
@@ -141,8 +143,8 @@ const AdminUsers: React.FC = () => {
           }
           
           fetchData();
-          if (action === 'reset_password') { setPwdModalOpen(false); alert("密码已重置"); }
-        } catch(e: any) { alert(e.message); }
+          if (action === 'reset_password') { setPwdModalOpen(false); showToast("密码已重置", "success"); }
+        } catch(e: any) { showToast(e.message, "error"); }
     };
 
     const openCreditModal = (u: any) => {
@@ -154,7 +156,7 @@ const AdminUsers: React.FC = () => {
     const submitCreditUpdate = async () => {
         if (!creditTargetUser) return;
         const val = parseInt(creditInput, 10);
-        if (isNaN(val)) return alert("请输入有效数字");
+        if (isNaN(val)) return showToast("请输入有效数字", "warning");
         
         await handleUserAction('update_credits', creditTargetUser.id, { credits: val });
         setCreditModalOpen(false);
@@ -193,7 +195,7 @@ const AdminUsers: React.FC = () => {
             if (!res.ok) throw new Error(data.error || '加载失败');
             setInvitedUsers(Array.isArray(data.users) ? data.users : []);
         } catch (e: any) {
-            alert(e.message || '系统错误');
+            showToast(e.message || '系统错误', "error");
         } finally {
             setInvitedLoading(false);
         }
@@ -213,9 +215,9 @@ const AdminUsers: React.FC = () => {
             if (!res.ok) throw new Error(data.error || '操作失败');
             setInviterModalOpen(false);
             fetchData();
-            alert('已更新 invited_by');
+            showToast('已更新 invited_by', "success");
         } catch (e: any) {
-            alert(e.message || '系统错误');
+            showToast(e.message || '系统错误', "error");
         }
     };
 

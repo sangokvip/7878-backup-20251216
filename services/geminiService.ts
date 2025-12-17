@@ -17,11 +17,27 @@ const VPS_UPLOAD_KEY = (import.meta as any).env?.VITE_VPS_UPLOAD_KEY || "";
 export const sanitizeHtml = (html: string): string => {
   if (!html) return "";
   return html
+    // 1. Remove dangerous tags completely (including content)
     .replace(/<script\b[^>]*>([\s\S]*?)<\/script>/gim, "")
     .replace(/<iframe\b[^>]*>([\s\S]*?)<\/iframe>/gim, "")
     .replace(/<object\b[^>]*>([\s\S]*?)<\/object>/gim, "")
-    .replace(/on\w+="[^"]*"/g, "")
-    .replace(/javascript:/gi, "");
+    .replace(/<embed\b[^>]*>([\s\S]*?)<\/embed>/gim, "")
+    .replace(/<applet\b[^>]*>([\s\S]*?)<\/applet>/gim, "")
+    .replace(/<style\b[^>]*>([\s\S]*?)<\/style>/gim, "") // Remove styles to prevent CSS attacks
+    .replace(/<form\b[^>]*>([\s\S]*?)<\/form>/gim, "")
+
+    // 2. Remove dangerous self-closing tags
+    .replace(/<(base|link|meta)\b[^>]*>/gim, "")
+
+    // 3. Remove event handlers (on...) - aggressive regex that doesn't rely on leading space
+    // Matches: on[word]=[quote]...[quote] OR on[word]=[no-quote-chars]
+    .replace(/on\w+\s*=\s*(?:'[^']*'|"[^"]*"|[^\s>]+)/gim, "")
+
+    // 4. Remove javascript: protocol (The "nuclear option" - safer than trying to parse attributes with regex)
+    // We break the word 'javascript' so it can't be executed.
+    .replace(/javascript\s*:/gim, "")
+    .replace(/vbscript\s*:/gim, "")
+    .replace(/data\s*:/gim, ""); // Block data: URIs too (except maybe images, but safer to block all for now if not needed)
 };
 
 // Helper to get current session token

@@ -33,7 +33,7 @@ const DeckArchitectureView: React.FC = () => {
     const [recharts, setRecharts] = useState<any>(null);
 
     useEffect(() => {
-        fetch('/api/tarot', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'get_reg_status' }) }).then(res => res.json()).then(d => { if (d.cost_config?.single_card_analysis) setCost(d.cost_config.single_card_analysis); }).catch(console.error);
+        fetch('/api/tarot', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'get_reg_status' }) }).then(res => res.json()).then(d => { if (d.cost_config?.single_card_analysis) setCost(d.cost_config.single_card_analysis); }).catch((e) => { if (import.meta.env.DEV) console.error(e); });
         const updateCols = () => { const w = window.innerWidth; if (w >= 1024) setCols(8); else if (w >= 768) setCols(6); else if (w >= 640) setCols(4); else setCols(3); };
         updateCols(); window.addEventListener('resize', updateCols); return () => window.removeEventListener('resize', updateCols);
     }, []);
@@ -100,7 +100,10 @@ const DeckArchitectureView: React.FC = () => {
             const { getTarotReading } = await import('../../services/geminiService');
             const result = await getTarotReading(`Analysis request for ${selectedCard.name}`, { 1: selectedCard }, 'single_card_definition', '单牌百科', undefined, (chunk) => setAiAnalysis(prev => prev + chunk));
             setAnalysisCache(prev => ({ ...prev, [selectedCard.id]: result })); refreshProfile();
-        } catch (e: any) { console.error("Analysis Failed", e); setAnalysisError(e.message || "AI 连接失败，请稍后重试。"); } finally { setIsAnalysing(false); }
+        } catch (e: any) {
+            if (import.meta.env.DEV) console.error("Analysis Failed", e);
+            setAnalysisError(e.message || "AI 连接失败，请稍后重试。");
+        } finally { setIsAnalysing(false); }
     }, [analysisCache, cost, refreshProfile, selectedCard]);
 
     const renderDetailPanel = () => {

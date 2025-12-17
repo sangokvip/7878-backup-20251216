@@ -272,7 +272,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialInviteCod
                             errMsg.includes("服务端密钥") ||
                             regRes.status === 500
                         ) {
-                            console.warn("Backend registration unavailable (Config Error). Falling back to client-side.");
+                            if (import.meta.env.DEV) console.warn("Backend registration unavailable (Config Error). Falling back to client-side.");
                             useFallback = true;
                         } else {
                             throw new Error(errMsg || "注册失败");
@@ -314,7 +314,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialInviteCod
                     });
                     if (loginError) {
                          // Even if auto-login fails, account is created. User can try logging in manually.
-                         console.warn("Auto-login failed after registration:", loginError);
+                         if (import.meta.env.DEV) console.warn("Auto-login failed after registration:", loginError);
                     }
                 }
 
@@ -330,7 +330,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialInviteCod
                 onClose();
             }
         } catch (e: any) {
-            console.error("Auth Error:", e);
+            if (import.meta.env.DEV) console.error("Auth Error:", e);
             setError(toFriendlyAuthError(e, isLogin ? 'login' : 'register'));
         } finally {
             setLoading(false);

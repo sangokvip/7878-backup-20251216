@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useAuth } from '../contexts/AuthContext';
 import TarotQuiz from './TarotQuiz';
+import { useToast } from './ui/ToastContext';
 
 let supabaseClientPromise: Promise<any> | null = null;
 const getSupabaseClient = async () => {
@@ -35,6 +36,7 @@ interface LearningPlanProps {
 
 const LearningPlan: React.FC<LearningPlanProps> = ({ onRequestLogin }) => {
   const { user } = useAuth();
+  const { showToast } = useToast();
   const [plan, setPlan] = useState<LearningPlanData | null>(null);
   const [loading, setLoading] = useState(true);
   const [generating, setGenerating] = useState(false);
@@ -111,7 +113,7 @@ const LearningPlan: React.FC<LearningPlanProps> = ({ onRequestLogin }) => {
               savePlan(parsed);
           }
       } catch (e) {
-          alert("生成计划失败，请稍后重试");
+          showToast("生成计划失败，请稍后重试", "error");
       } finally {
           setGenerating(false);
       }

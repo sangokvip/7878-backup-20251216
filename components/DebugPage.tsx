@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useToast } from './ui/ToastContext';
 
 let supabaseClientPromise: Promise<any> | null = null;
 const getSupabaseClient = async () => {
@@ -60,22 +61,28 @@ const DebugPage: React.FC = () => {
   const [jwtRole, setJwtRole] = useState<'anon' | 'service_role'>('service_role');
   const [generatedKey, setGeneratedKey] = useState('');
 
+  const { showToast } = useToast();
+
   // Helper to add logs
   const addLog = (type: 'info'|'success'|'error'|'warning', msg: string, detail?: any) => {
-    console.log(`[${type.toUpperCase()}] ${msg}`, detail || '');
+    // Only log to console in non-production or if explictly requested.
+    // Since this is a Debug Page, console logs are acceptable, but we can make them cleaner.
+    if (import.meta.env.DEV) {
+       console.log(`[${type.toUpperCase()}] ${msg}`, detail || '');
+    }
     setLogs(prev => [...prev, { type, msg, detail }]);
   };
 
   const handleGenerateKey = async () => {
       if (!jwtSecretInput.trim()) {
-          alert("请输入 JWT Secret");
+          showToast("请输入 JWT Secret", "error");
           return;
       }
       try {
           const key = await generateJWT(jwtSecretInput, jwtRole);
           setGeneratedKey(key);
       } catch (e: any) {
-          alert("生成失败: " + e.message);
+          showToast("生成失败: " + e.message, "error");
       }
   };
 
@@ -342,7 +349,7 @@ const DebugPage: React.FC = () => {
                 onClick={() => {
                     const text = logs.map(l => `[${l.type.toUpperCase()}] ${l.msg} ${JSON.stringify(l.detail || '')}`).join('\n');
                     navigator.clipboard.writeText(text);
-                    alert("日志已复制到剪贴板");
+                    showToast("日志已复制到剪贴板", "success");
                 }}
                 className="text-stone-400 hover:text-stone-600 text-xs underline"
             >
