@@ -4,6 +4,7 @@ import { supabase } from '../../lib/supabase';
 import { FULL_DECK } from '../../data/tarot-base';
 import { ART_STYLES } from '../../data/styles';
 import { generateSpiritImage, saveGeneratedImage } from '../../services/geminiService';
+import { useToast } from '../ui/ToastContext';
 
 const AdminWorkshop: React.FC = () => {
     const [cardId, setCardId] = useState<string>('major-0');
@@ -14,6 +15,7 @@ const AdminWorkshop: React.FC = () => {
     const [isOptimizing, setIsOptimizing] = useState(false);
     const [logs, setLogs] = useState('');
     const logRef = useRef<HTMLDivElement>(null);
+    const { showToast } = useToast();
 
     useEffect(() => {
         if (logRef.current) logRef.current.scrollTop = logRef.current.scrollHeight;
@@ -32,7 +34,7 @@ const AdminWorkshop: React.FC = () => {
             });
             const data = await res.json();
             if (data.success) setPrompt(data.optimized_prompt);
-        } catch (e) { alert("优化失败"); } finally { setIsOptimizing(false); }
+        } catch (e) { showToast("优化失败", "error"); } finally { setIsOptimizing(false); }
     };
 
     const handleGenerate = async () => {
@@ -89,11 +91,11 @@ const AdminWorkshop: React.FC = () => {
             });
             
             if (res.ok) {
-                alert("设置成功！请刷新页面查看效果。");
+                showToast("设置成功！请刷新页面查看效果。", "success");
             } else {
-                alert("设置失败");
+                showToast("设置失败", "error");
             }
-        } catch (e) { alert("API Error"); }
+        } catch (e) { showToast("API Error", "error"); }
     };
 
     return (

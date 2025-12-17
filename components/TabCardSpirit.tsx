@@ -5,6 +5,7 @@ import { FULL_DECK } from '../data/tarot-base';
 import { ART_STYLES } from '../data/styles';
 import { useAuth } from '../contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
+import { useToast } from './ui/ToastContext';
 
 interface TabCardSpiritProps {
     onNavigate?: (tab: any) => void;
@@ -200,6 +201,7 @@ const TabCardSpirit: React.FC<TabCardSpiritProps> = ({ onNavigate, isActive = tr
   const selectedStyle = ART_STYLES.find(s => s.id === selectedStyleId);
 
   const { refreshProfile, user, profile, systemConfig } = useAuth();
+  const { showToast } = useToast();
 
   // Get cost from global config, default to null if not loaded yet
   const cost = systemConfig?.cost_config?.image_generation ?? null;
@@ -270,8 +272,8 @@ const TabCardSpirit: React.FC<TabCardSpiritProps> = ({ onNavigate, isActive = tr
   }, []);
 
   const handleRefinePrompt = async () => {
-      if (!customPrompt.trim()) return alert("请先输入咒语内容");
-      if (!user) return alert("请先登录");
+      if (!customPrompt.trim()) return showToast("请先输入咒语内容", "warning");
+      if (!user) return showToast("请先登录", "warning");
       // Optional: block text refinement for free users too? The prompt didn't specify, but let's keep it safe or allow it.
       // Assuming allowed for now, but rate limit will catch it in API.
       
@@ -295,7 +297,7 @@ const TabCardSpirit: React.FC<TabCardSpiritProps> = ({ onNavigate, isActive = tr
               throw new Error(data.error || "润色失败");
           }
       } catch (e: any) {
-          alert(e.message);
+          showToast(e.message, "error");
       } finally {
           setIsRefining(false);
       }
@@ -309,7 +311,7 @@ const TabCardSpirit: React.FC<TabCardSpiritProps> = ({ onNavigate, isActive = tr
     if (!selectedCard) return;
     if (!useCustomOnly && !selectedStyle) return;
     if (!isVip && user) {
-        alert("生图功能仅限 VIP 会员使用。请前往充值中心升级。");
+        showToast("生图功能仅限 VIP 会员使用。请前往充值中心升级。", "warning");
         handleNavigateToRecharge();
         return;
     }

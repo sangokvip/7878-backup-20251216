@@ -1,11 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabase';
+import { useToast } from '../ui/ToastContext';
 
 const AdminWithdrawals: React.FC = () => {
     const [rows, setRows] = useState<any[]>([]);
     const [loading, setLoading] = useState(false);
     const [page, setPage] = useState(1);
     const [totalPages, setTotalPages] = useState(1);
+
+    const { showToast } = useToast();
 
     const pageSize = 20;
 
@@ -25,7 +28,7 @@ const AdminWithdrawals: React.FC = () => {
                 setTotalPages(Math.max(1, Math.ceil((data.totalCount || 0) / pageSize)));
             }
         } catch (e) {
-            console.error(e);
+            if (import.meta.env.DEV) console.error(e);
         } finally {
             setLoading(false);
         }
@@ -49,14 +52,14 @@ const AdminWithdrawals: React.FC = () => {
             });
             const data = await res.json();
             if (res.ok && data.success) {
-                alert('✅ 已标记为已打款');
+                showToast('✅ 已标记为已打款', "success");
                 fetchWithdrawals();
                 if (typeof window !== 'undefined') window.dispatchEvent(new Event('admin_withdrawals_pending_changed'));
             } else {
-                alert(data.error || '操作失败');
+                showToast(data.error || '操作失败', "error");
             }
         } catch (e: any) {
-            alert(e.message || '系统错误');
+            showToast(e.message || '系统错误', "error");
         }
     };
 
@@ -72,14 +75,14 @@ const AdminWithdrawals: React.FC = () => {
             });
             const data = await res.json();
             if (res.ok && data.success) {
-                alert('✅ 已拒绝并退回');
+                showToast('✅ 已拒绝并退回', "success");
                 fetchWithdrawals();
                 if (typeof window !== 'undefined') window.dispatchEvent(new Event('admin_withdrawals_pending_changed'));
             } else {
-                alert(data.error || '操作失败');
+                showToast(data.error || '操作失败', "error");
             }
         } catch (e: any) {
-            alert(e.message || '系统错误');
+            showToast(e.message || '系统错误', "error");
         }
     };
 

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { supabase } from '../../lib/supabase';
 import { SPREADS } from '../../data/spreads';
+import { useToast } from '../ui/ToastContext';
 
 const AdminSettings: React.FC = () => {
     // Settings State
@@ -21,6 +22,7 @@ const AdminSettings: React.FC = () => {
     const [maintenanceEndTime, setMaintenanceEndTime] = useState('');
     const [maintenanceMessage, setMaintenanceMessage] = useState(''); // New state
 
+    const { showToast } = useToast();
     const today = new Date().toISOString().split('T')[0];
 
     const fetchData = async () => {
@@ -60,7 +62,7 @@ const AdminSettings: React.FC = () => {
                 setMaintenanceMessage(data.settings.maintenance_message || ''); // Fetch
             }
         } catch (e) {
-            console.error(e);
+            if (import.meta.env.DEV) console.error(e);
         }
     };
 
@@ -106,13 +108,13 @@ const AdminSettings: React.FC = () => {
           });
           
           if (res.ok) {
-              alert("✅ 设置已保存 (Saved)");
+              showToast("✅ 设置已保存 (Saved)", "success");
               // CRITICAL: Re-fetch to ensure DB state matches UI
               await fetchData(); 
           } else {
-              alert("❌ 保存失败 (Failed)");
+              showToast("❌ 保存失败 (Failed)", "error");
           }
-        } catch(e: any) { alert("Error: " + e.message); }
+        } catch(e: any) { showToast("Error: " + e.message, "error"); }
     };
 
     return (
@@ -199,7 +201,7 @@ const AdminSettings: React.FC = () => {
                         <button
                             onClick={() => {
                                 if (typeof publicContent === 'string') {
-                                    alert('❌ JSON 格式不正确');
+                                    showToast('❌ JSON 格式不正确', "error");
                                     return;
                                 }
                                 handleUpdateSetting('public_content', publicContent);
@@ -233,7 +235,7 @@ const AdminSettings: React.FC = () => {
                         <button
                             onClick={() => {
                                 if (typeof rechargeConfig === 'string') {
-                                    alert('❌ JSON 格式不正确');
+                                    showToast('❌ JSON 格式不正确', "error");
                                     return;
                                 }
                                 handleUpdateSetting('recharge_config', rechargeConfig);
@@ -349,7 +351,7 @@ const AdminSettings: React.FC = () => {
                               onClick={() => {
                                   const v = Number(cashbackPercentage);
                                   if (!Number.isFinite(v) || v < 0 || v > 100) {
-                                      alert('❌ 请输入 0~100 的比例');
+                                      showToast('❌ 请输入 0~100 的比例', "warning");
                                       return;
                                   }
                                   handleUpdateSetting('cashback_percentage', v);

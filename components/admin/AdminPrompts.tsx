@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { supabase } from '../../lib/supabase';
+import { useToast } from '../ui/ToastContext';
 
 const AdminPrompts: React.FC = () => {
     const [promptConfig, setPromptConfig] = useState<any>({}); 
@@ -11,6 +12,8 @@ const AdminPrompts: React.FC = () => {
     
     // We need to fetch full settings to save them back safely
     const [fullSettings, setFullSettings] = useState<any>({});
+
+    const { showToast } = useToast();
 
     const fetchData = async () => {
         try {
@@ -28,7 +31,7 @@ const AdminPrompts: React.FC = () => {
             }
             if (data.defaultPrompts) setDefaultPrompts(data.defaultPrompts);
         } catch (e) {
-            console.error(e);
+            if (import.meta.env.DEV) console.error(e);
         }
     };
 
@@ -56,9 +59,9 @@ const AdminPrompts: React.FC = () => {
             
             setPromptConfig(newConfig);
             setFullSettings(newSettings);
-            alert("提示词设置已保存");
+            showToast("提示词设置已保存", "success");
         } catch(e) {
-            alert("保存失败");
+            showToast("保存失败", "error");
         }
     };
   
@@ -75,13 +78,13 @@ const AdminPrompts: React.FC = () => {
           });
           const data = await res.json();
           if (data.success) setEditingPromptText(data.optimized_prompt);
-        } catch (e) { alert("优化失败"); } finally { setOptimizing(false); }
+        } catch (e) { showToast("优化失败", "error"); } finally { setOptimizing(false); }
     };
     
     const handleLoadDefault = () => {
         const def = defaultPrompts[editingPromptKey];
         if (def) setEditingPromptText(def);
-        else alert("此场景暂无默认参考提示词");
+        else showToast("此场景暂无默认参考提示词", "info");
     };
 
     return (

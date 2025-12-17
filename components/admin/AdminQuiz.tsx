@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { supabase } from '../../lib/supabase';
+import { useToast } from '../ui/ToastContext';
 
 const AdminQuiz: React.FC = () => {
     const [quizQuestions, setQuizQuestions] = useState<any[]>([]);
@@ -20,6 +21,8 @@ const AdminQuiz: React.FC = () => {
     // We need full settings to save
     const [fullSettings, setFullSettings] = useState<any>({});
 
+    const { showToast } = useToast();
+
     const fetchData = async () => {
         try {
             const { data: { session } } = await supabase.auth.getSession();
@@ -36,7 +39,7 @@ const AdminQuiz: React.FC = () => {
                 if (data.settings.quiz_config) setQuizConfig(data.settings.quiz_config);
             }
         } catch (e) {
-            console.error(e);
+            if (import.meta.env.DEV) console.error(e);
         }
     };
 
@@ -55,7 +58,7 @@ const AdminQuiz: React.FC = () => {
             setFullSettings(newSettings);
             return true;
         } catch (e) { 
-            alert("保存失败"); 
+            showToast("保存失败", "error");
             return false;
         }
     };
@@ -63,10 +66,10 @@ const AdminQuiz: React.FC = () => {
     const handleSaveQuizConfig = async () => {
         const sum = quizConfig.distribution.easy + quizConfig.distribution.medium + quizConfig.distribution.hard;
         if (sum !== quizConfig.total) {
-            alert(`Warning: Breakdown sum (${sum}) does not match Total (${quizConfig.total}). Saved anyway.`);
+            showToast(`Warning: Breakdown sum (${sum}) does not match Total (${quizConfig.total}). Saved anyway.`, "warning");
         }
         const success = await handleUpdateSettings({ quiz_config: quizConfig });
-        if (success) alert("测试策略已保存");
+        if (success) showToast("测试策略已保存", "success");
     };
 
     const handleSaveQuizQuestions = async (updatedQuestions: any[]) => {
@@ -82,7 +85,7 @@ const AdminQuiz: React.FC = () => {
             setQuizQuestions(updatedQuestions);
             // Update local fullSettings too to keep sync
             setFullSettings({...fullSettings, quiz_questions: updatedQuestions});
-        } catch (e) { alert("保存失败"); }
+        } catch (e) { showToast("保存失败", "error"); }
     };
 
     const handleGenerateQuiz = async () => {
@@ -106,13 +109,16 @@ const AdminQuiz: React.FC = () => {
                 setQuizQuestions(updated);
                 // Auto save
                 await handleSaveQuizQuestions(updated);
-                alert(`成功添加 ${newQuestions.length} 道题目`);
+                showToast(`成功添加 ${newQuestions.length} 道题目`, "success");
             }
-        } catch (e) { alert("生成失败，请重试"); console.error(e); } finally { setIsGeneratingQuiz(false); }
+        } catch (e) {
+            showToast("生成失败，请重试", "error");
+            if (import.meta.env.DEV) console.error(e);
+        } finally { setIsGeneratingQuiz(false); }
     };
   
     const handleAddQuestion = () => {
-        if (!newQuestion.text || newQuestion.options.some(o => !o)) return alert("请完整填写题目和选项");
+        if (!newQuestion.text || newQuestion.options.some(o => !o)) return showToast("请完整填写题目和选项", "warning");
         const updated = [...quizQuestions, newQuestion];
         setQuizQuestions(updated);
         handleSaveQuizQuestions(updated);

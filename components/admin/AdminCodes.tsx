@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { supabase } from '../../lib/supabase';
+import { useToast } from '../ui/ToastContext';
 
 const AdminCodes: React.FC = () => {
     const [rechargeCodes, setRechargeCodes] = useState<any[]>([]);
@@ -15,6 +16,7 @@ const AdminCodes: React.FC = () => {
     const [logsTotalPages, setLogsTotalPages] = useState(1);
     const [logsSearchInput, setLogsSearchInput] = useState('');
     const [logsSearchQuery, setLogsSearchQuery] = useState('');
+    const { showToast } = useToast();
 
     const fetchData = async () => {
         setLoading(true);
@@ -32,7 +34,7 @@ const AdminCodes: React.FC = () => {
                 setInviteCodes(data.inviteCodes || []);
             }
         } catch (e) {
-            console.error(e);
+            if (import.meta.env.DEV) console.error(e);
         } finally {
             setLoading(false);
         }
@@ -59,7 +61,7 @@ const AdminCodes: React.FC = () => {
                 setLogsTotalPages(Math.max(1, Math.ceil((data.totalCount || 0) / 20)));
             }
         } catch (e) {
-            console.error(e);
+            if (import.meta.env.DEV) console.error(e);
         } finally {
             setLogsLoading(false);
         }
@@ -96,19 +98,19 @@ const AdminCodes: React.FC = () => {
           });
           const data = await response.json();
           if (data.success) {
-              alert(type === 'invite' ? `邀请码生成: ${data.code}` : `充值码生成: ${data.code}`);
+              showToast(type === 'invite' ? `邀请码生成: ${data.code}` : `充值码生成: ${data.code}`, "success");
               fetchData();
           }
-        } catch (e: any) { alert("Error: " + e.message); }
+        } catch (e: any) { showToast("Error: " + e.message, "error"); }
     };
 
     const copyInviteLink = async (code: string) => {
         const url = `${window.location.origin}/?invite=${code}`;
         try {
           await navigator.clipboard.writeText(url);
-          alert('邀请链接已复制');
+          showToast('邀请链接已复制', "success");
         } catch (err) {
-          alert('复制失败，请手动复制');
+          showToast('复制失败，请手动复制', "error");
         }
     };
 

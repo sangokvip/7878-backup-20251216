@@ -9,6 +9,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { getSpreadTheme } from '../data/simulation-themes';
 import CardSelectorModal from './simulation/CardSelectorModal';
 import SpreadBoard from './simulation/SpreadBoard';
+import { useToast } from './ui/ToastContext';
 
 interface TabSimulationProps {
   isActive?: boolean;
@@ -57,6 +58,8 @@ const TabSimulation: React.FC<TabSimulationProps> = ({ isActive = true }) => {
   const [manualReversal, setManualReversal] = useState(false);
   const [filter, setFilter] = useState('all');
   const [selectedCardId, setSelectedCardId] = useState<number | null>(null);
+
+  const { showToast } = useToast();
 
   const aiResultRef = useRef<HTMLDivElement>(null);
   const readingAbortRef = useRef<AbortController | null>(null);
@@ -243,7 +246,7 @@ const TabSimulation: React.FC<TabSimulationProps> = ({ isActive = true }) => {
 
   const handleCardClickWithSelection = useCallback((pos: number) => {
     if (mode === 'auto') { 
-        if (!isDealt) { alert("请先点击'洗牌与抽牌'按钮。"); return; } 
+        if (!isDealt) { showToast("请先点击'洗牌与抽牌'按钮。", "info"); return; }
         if (!flipped[pos]) setFlipped(prev => ({ ...prev, [pos]: true })); 
         setSelectedCardId(prev => prev === pos ? null : pos); 
     } else { 
